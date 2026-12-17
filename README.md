@@ -50,3 +50,17 @@ Each entry carries `tier` (`planetary`, 112 entries, below 13 Jupiter masses; or
 Many hosts with a high RUWE will turn out to be stellar binaries with a luminous companion. In those systems the photocentre orbit is smaller than the star's, so K is under-predicted and the entry resolves as a miss. That is the test.
 
 Head hash of batch 2: `dde023688ad7ea466df0df325acc7566eb3fde441e63a21564822b8d6d0155d8`
+
+## Pre-check of batch 2 against Gaia DR4 epoch radial velocities (appended 2026-12-17)
+
+Entry 2145 is an annotation, not a resolution. It tests every batch-2 orbit against DR4's own epoch radial velocities (`RvsEpochParametersSingle`). Those RVs existed when the batch was sealed, but the search never saw them. Each sealed orbit fixes the shape of the host's RV curve, so a two-parameter fit measures its semi-amplitude.
+
+On DR4's own published astrometric orbits, the method agrees with the RVs: for 8,455 AstroSpectroSB1 solutions, the median ratio of measured to predicted K is 1.02. Batch 2 does not hold up:
+
+- 1,502 of the 1,962 candidates have epoch RVs.
+- 557 of those have RVs precise enough to refute the prediction.
+- Of those 557, 487 move far less than the astrometric orbit implies and only 70 are consistent.
+
+Most of batch 2 is therefore expected to resolve as misses. The likely cause is close, partly resolved pairs. Their image centroid depends on the scan angle, and an orbit model can mistake that for motion. Later batches are screened for this.
+
+Head after the annotation: `2e9cab30183ea13601d555c6de52068272cef67cf904eff132179c36ce7992ba`
