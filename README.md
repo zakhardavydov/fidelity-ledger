@@ -64,3 +64,18 @@ On DR4's own published astrometric orbits, the method agrees with the RVs: for 8
 Most of batch 2 is therefore expected to resolve as misses. The likely cause is close, partly resolved pairs. Their image centroid depends on the scan angle, and an orbit model can mistake that for motion. Later batches are screened for this.
 
 Head after the annotation: `2e9cab30183ea13601d555c6de52068272cef67cf904eff132179c36ce7992ba`
+
+## Gaia DR4 batch 3 (sealed 2026-12-17)
+
+Entries 2146-3910: 1,765 astrometric orbits that are not in DR4's astrometric orbit table and that DR4's own epoch radial velocities already confirm under a tight criterion. They come from a joint astrometry + epoch-RV search of every star within 200 pc (fidelity `docs/gaia-step4.md`).
+
+Selection (criterion C_t): the RVs are consistent with the astrometric orbit's shape (reduced chi2 < 3), the measured K is more than 5 sigma, and |log10(K_rv / K_pred)| < 0.15 dex. On a 20,000-star bench, swapping RV series between stars gives about 1.5% of this count by chance. On DR4's own orbits the same RV test agrees with the astrometric K to 0.05 dex.
+
+Unlike batches 1 and 2, these orbits are not untested: the DR4 RVs that confirm them are recorded in each entry under `evidence_existing`. The forward prediction is the orbit itself:
+
+- **Gaia DR5** should publish an orbital solution with a period inside `period_days`.
+- An RV orbit should match `K_ms_calibrated` for blended (single-lined) spectra. Gaia RVS velocities of an unresolved binary follow the photocentre, so this holds for any companion. For spectra that resolve both stars, it should match `K1_resolved_lines_kms`, the host's K from a photocentre model with the colour-magnitude diagram choosing the companion's brightness. This is null for evolved stars, where the model does not apply.
+
+A prediction is a **miss** if DR5 (or an RV orbit) finds a period outside the range, or if DR5 epoch astrometry shows no orbital motion. It is **void** if neither exists by 2031-12-31. Tiers: 24 `brown_dwarf` (median dark-companion mass below 80 Jupiter masses), 1,741 `stellar`, none planetary. Four sources were also in earlier batches, marked in `context.previously_sealed_in`.
+
+Head hash of batch 3: `e4d757fb4ad7fd2c308d03315aaa388798ac8be09ba202a138f4a700de0f9ec5`
