@@ -33,3 +33,20 @@ Each prediction gives:
 The resolution rule is written into each entry. In short, a prediction is a **hit** if a published RV orbit has K inside `K_ms_calibrated` and a period inside the predicted range. It is a **miss** if the system is double-lined or K falls outside that range. It is **void** if no RV data exists by 2029-12-31.
 
 Head hash of batch 1: `55753d152e3601eccd802ae753eddc347e9dea9daf62f52332c61aa178b6d32c`
+
+## Gaia DR4 batch 2 (sealed 2026-12-17)
+
+These are 1,962 candidates from a search of every star within 200 pc in the DR4 bulk epoch astrometry (1.01 million stars). They use a magnitude-dependent noise model calibrated on 617,000 quiet stars. Each candidate:
+
+- has no DR4 non-single-star solution of any kind (no orbit, acceleration or other model)
+- has a delta-BIC above 200; at that level the false-positive rate on quiet control stars is below 0.03%
+- has a period of 30–4,000 d with a closed period range
+- sits on the main sequence
+- has an implied dark-companion mass below 80 Jupiter masses
+- is not a NASA Exoplanet Archive host and is not in batch 1
+
+Each entry carries `tier` (`planetary`, 112 entries, below 13 Jupiter masses; or `brown_dwarf`) and `context`, which gives RUWE, photometry and colour-magnitude offset.
+
+Many hosts with a high RUWE will turn out to be stellar binaries with a luminous companion. In those systems the photocentre orbit is smaller than the star's, so K is under-predicted and the entry resolves as a miss. That is the test.
+
+Head hash of batch 2: `dde023688ad7ea466df0df325acc7566eb3fde441e63a21564822b8d6d0155d8`
