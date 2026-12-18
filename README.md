@@ -79,3 +79,15 @@ Unlike batches 1 and 2, these orbits are not untested: the DR4 RVs that confirm 
 A prediction is a **miss** if DR5 (or an RV orbit) finds a period outside the range, or if DR5 epoch astrometry shows no orbital motion. It is **void** if neither exists by 2031-12-31. Tiers: 24 `brown_dwarf` (median dark-companion mass below 80 Jupiter masses), 1,741 `stellar`, none planetary. Four sources were also in earlier batches, marked in `context.previously_sealed_in`.
 
 Head hash of batch 3: `e4d757fb4ad7fd2c308d03315aaa388798ac8be09ba202a138f4a700de0f9ec5`
+
+## Gaia DR4 batch 4 (sealed 2026-12-18)
+
+Entries 3911-4245: 335 astrometric orbits from a second survey search that ties the epoch-RV curve to the astrometric orbit (a coupled fit, fidelity `docs/gaia-step4.md` section 6). They pass the same tight RV criterion C_t as batch 3, are not in batch 3 or in DR4's astrometric orbit table, and have periods above 300 days.
+
+Selection and chance: the coupled search confirms 422 C_t orbits outside batch 3. An RV-swap null test puts the chance confirmations almost entirely below 300 days, so only the 335 above 300 days are sealed. Their chance rate is at most about 5% (a conservative bound that assigns every chance match to this group).
+
+Predictions and resolution rules are the same as batch 3 (DR5 orbit period inside `period_days`; RV orbit K inside `K_ms_calibrated`, or within a factor 2.6 of `K1_resolved_lines_kms` for resolved lines; void if neither exists by 2031-12-31).
+
+Caveat: most of these periods exceed DR4's ~2,000-day time span. 294 of the 335 entries predict an open-ended period (`period_days = [lower, best, null]`), so DR5 can refute them only with a shorter period. 137 have a DR4 acceleration solution and 181 have no DR4 non-single-star solution. Tiers: 7 `brown_dwarf`, 328 `stellar`. One source was in batch 2 (`context.previously_sealed_in`).
+
+Head hash of batch 4: `ebcaee4aea559424f5700850501bcd2de6e87f75001142087b30ecd97fea3442`
